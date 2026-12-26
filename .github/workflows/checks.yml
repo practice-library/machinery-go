@@ -44,13 +44,13 @@ jobs:
       - name: govulncheck v1.9.0 over the module
         run: GOFLAGS=-mod=readonly go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
   leak-scan:
-    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.1.0 gives this commit
     uses: practice-library/.github/.github/workflows/leak-scan.yml@ede950666e689ab54418b4615ecf7011fefafc10 # v4.1.0
   denylist:
     permissions:
       contents: read
       pull-requests: read
-    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.1.0 gives this commit
     uses: practice-library/.github/.github/workflows/guard.yml@ede950666e689ab54418b4615ecf7011fefafc10 # v4.1.0
     with:
       guard: denylist
@@ -58,7 +58,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.1.0 gives this commit
     uses: practice-library/.github/.github/workflows/guard.yml@ede950666e689ab54418b4615ecf7011fefafc10 # v4.1.0
     with:
       guard: removed-paths
@@ -66,7 +66,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.1.0 gives this commit
     uses: practice-library/.github/.github/workflows/guard.yml@ede950666e689ab54418b4615ecf7011fefafc10 # v4.1.0
     with:
       guard: release-note
@@ -74,14 +74,14 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.1.0 gives this commit
     uses: practice-library/.github/.github/workflows/guard.yml@ede950666e689ab54418b4615ecf7011fefafc10 # v4.1.0
     with:
       guard: schema-loosening
   gate:
     if: always()
     needs: [unit, leak-scan, denylist, removed-paths, release-note, schema-loosening]
-    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.1.0 gives this commit
     uses: practice-library/.github/.github/workflows/gate.yml@ede950666e689ab54418b4615ecf7011fefafc10 # v4.1.0
     with:
       needs: ${{ toJSON(needs) }}
